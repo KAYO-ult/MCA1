@@ -249,6 +249,52 @@ struct Node* mergeSort(struct Node *head) {
     return merge(left, right);
 }
 
+// 17. LINEAR SEARCH (Recursive)
+int linearSearchRecursive(struct Node *head, int key, int index) {
+    if (head == NULL)
+        return -1;
+    if (head->data == key)
+        return index;
+    return linearSearchRecursive(head->next, key, index + 1);
+}
+
+int linearSearch(struct Node *head, int key) {
+    return linearSearchRecursive(head, key, 0);
+}
+
+int isSortedAscending(struct Node *head) {
+    if (head == NULL || head->next == NULL)
+        return 1;
+    if (head->data > head->next->data)
+        return 0;
+    return isSortedAscending(head->next);
+}
+
+// 18. BINARY SEARCH (Recursive; list must be sorted in ascending order)
+struct Node* nodeAtIndex(struct Node *head, int index) {
+    if (head == NULL || index == 0)
+        return head;
+    return nodeAtIndex(head->next, index - 1);
+}
+
+int binarySearchRecursive(struct Node *head, int key, int low, int high) {
+    if (low > high)
+        return -1;
+
+    int mid = low + (high - low) / 2;
+    struct Node *middle = nodeAtIndex(head, mid);
+
+    if (middle->data == key)
+        return mid;
+    if (middle->data < key)
+        return binarySearchRecursive(head, key, mid + 1, high);
+    return binarySearchRecursive(head, key, low, mid - 1);
+}
+
+int binarySearch(struct Node *head, int key) {
+    return binarySearchRecursive(head, key, 0, countNodes(head) - 1);
+}
+
 
 int main() {
     struct Node *head = NULL;
@@ -273,6 +319,8 @@ int main() {
         printf("14. Insertion Sort\n");
         printf("15. Quick Sort\n");
         printf("16. Merge Sort\n");
+        printf("17. Linear Search (0-based Index)\n");
+        printf("18. Binary Search (sorted list, 0-based Index)\n");
         printf("0. Exit\n");
         printf("Enter choice: ");
         scanf("%d", &choice);
@@ -356,6 +404,24 @@ int main() {
                 head = mergeSort(head);
                 printf("Sorted Linked List (Merge Sort):\n");
                 display(head);
+                break;
+            case 17:
+                printf("Enter element to search: ");
+                scanf("%d", &val);
+                res = linearSearch(head, val);
+                if (res == -1) printf("Element not found\n");
+                else printf("Element %d is at Index %d\n", val, res);
+                break;
+            case 18:
+                if (!isSortedAscending(head)) {
+                    printf("Binary search requires the list to be sorted in ascending order\n");
+                    break;
+                }
+                printf("Enter element to search: ");
+                scanf("%d", &val);
+                res = binarySearch(head, val);
+                if (res == -1) printf("Element not found\n");
+                else printf("Element %d is at Index %d\n", val, res);
                 break;
             default:
                 printf("Invalid choice!\n");
