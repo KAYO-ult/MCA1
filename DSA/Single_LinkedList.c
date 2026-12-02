@@ -139,7 +139,7 @@ void bubbleSort(struct Node* head) {
     if (head == NULL || head->next == NULL)
         return;
 
-    for (struct Node* i = head; i != NULL; i = i->next) {
+    for (struct Node* i = head; i->next != NULL; i = i->next) {
         int swapped = 0;
 
         for (struct Node* temp = head; temp->next != NULL; temp = temp->next) {
